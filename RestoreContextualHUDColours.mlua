@@ -39,4 +39,32 @@ WriteBytes(Executable|0x39BF4|"40 00 00 00")
 WriteBytes(Executable|0x39C04|"40 00 00 00")
 
 PlayStation 3:
+--Jump from life bar initialiser to custom function
+WriteBytes(Executable|0xBD0F38|"4B 5A E9 7D")
+WriteBytes(Executable|0xBD1018|"4B 5A E8 9D")
+WriteBytes(Executable|0xBD1188|"4B 5A E7 35")
+ 
+--Fix ring balance in HUB not being updated
+WriteBytes(Executable|0xBDB4F0|"80 BF 00 78")
+ 
+--Custom function that determines which animation to play for the life bar
+WriteBytes(Executable|0x17F8B4|"80 DD 00 78 48 00 00 08 80 DE 00 78 2B 86 00 04 41 9C 00 10 2B 86 00 07 40 9C 00 08 38 C6 00 01 2B 86 00 02 40 9D 00 0C 38 C6 FF FD 4B FF FF F4 2B 86 00 01 41 9E 00 10 41 9D 00 18 80 A2 3C 90 4E 80 00 20 3C A0 10 07 38 A5 29 38 4E 80 00 20 3C A0 10 07 38 A5 29 48 4E 80 00 20")
+ 
+--Shadow the Hedgehog
+WriteBytes(Executable|0x171F984|"3F 80 00 00")
+ 
+--E-123 Omega
+WriteBytes(Executable|0x171F998|"3F 80 00 00")
+ 
+--Rouge the Bat
+WriteBytes(Executable|0x171F99C|"3F 80 00 00")
+ 
+--Silver the Hedgehog
+WriteBytes(Executable|0x171F988|"40 00 00 00")
+ 
+--Amy Rose
+WriteBytes(Executable|0x171F990|"40 00 00 00")
+ 
+--Blaze the Cat
+WriteBytes(Executable|0x171F9A0|"40 00 00 00")
 EncryptExecutable()
