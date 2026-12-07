@@ -1,12 +1,19 @@
 --[Patch]--
 Title("Controllable Teleport Dash")
-Author("Nonami")
-Platform("Xbox 360")
+Author("Nonami & Lucina")
+Platform("All Systems")
 Blurb("Allows Silver to move whilst performing Teleport Dash.")
 Description("This patch will allow Silver to move whilst performing Teleport Dash.")
 
 --[Functions]--
+All Systems:
 DecryptExecutable()
 
+Xbox 360:
 --Remove direction limiter.
 WriteNopPPC(Executable|0x21F49C)
+
+PlayStation 3:
+--Remove direction limiter.
+WriteVirtualBytes(0x2DF448|"60 00 00 00")
+EncryptExecutable()

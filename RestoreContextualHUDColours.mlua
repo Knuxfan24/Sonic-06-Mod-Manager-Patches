@@ -1,12 +1,14 @@
 --[Patch]--
 Title("Restore Contextual HUD Colours")
-Author("Dunker, Reimous, Hyper & Chara")
-Platform("Xbox 360")
+Author("Dunker, Reimous, Hyper, Chara & Lucina")
+Platform("All Systems")
 Blurb("Changes the HUD colours to match the character's episode theme.")
 
 --[Functions]--
+All Systems:
 DecryptExecutable()
 
+Xbox 360:
 --Jump from life bar initialiser to custom function
 WriteVirtualBytes(0x824D8040|"4BCD0501")
 WriteVirtualBytes(0x824D809C|"4BCD04A5")
@@ -35,3 +37,6 @@ WriteBytes(Executable|0x39BF4|"40 00 00 00")
 
 --Blaze the Cat
 WriteBytes(Executable|0x39C04|"40 00 00 00")
+
+PlayStation 3:
+EncryptExecutable()

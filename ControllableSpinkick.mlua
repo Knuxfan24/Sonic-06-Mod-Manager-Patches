@@ -1,15 +1,25 @@
 --[Patch]--
 Title("Controllable Spinkick")
-Author("Nonami")
-Platform("Xbox 360")
+Author("Nonami & Lucina")
+Platform("All Systems")
 Blurb("Allows the player to move whilst performing the Spinkick.")
 Description("This patch will allow Sonic and Shadow to move whilst performing the Spinkick.")
 
 --[Functions]--
+All Systems:
 DecryptExecutable()
 
+Xbox 360:
 --Remove direction limiter for Sonic.
 WriteNopPPC(Executable|0x1A5984)
 
 --Remove direction limiter for Shadow.
 WriteNopPPC(Executable|0x1AAA04)
+
+PlayStation 3:
+--Remove direction limiter for Sonic.
+WriteNopPPC(Executable|0xE5168)
+
+--Remove direction limiter for Shadow.
+WriteNopPPC(Executable|0xE7F6C)
+EncryptExecutable()

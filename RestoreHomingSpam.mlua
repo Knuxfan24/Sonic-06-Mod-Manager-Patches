@@ -1,11 +1,19 @@
 --[Patch]--
 Title("Restore Homing Spam")
-Author("Desko")
-Platform("Xbox 360")
+Author("Desko & Lucina")
+Platform("All Systems")
 Blurb("Allows the player to spam Sonic and Shadow's homing attacks.")
 Description("This patch will restore homing spam from the E3 demo.")
 
 --[Functions]--
+All Systems:
 DecryptExecutable()
+
+Xbox 360:
 WriteByte(Executable|0x21A5D8|0x40)
 WriteByte(Executable|0x1A98AC|0x40)
+
+PlayStation 3:
+WriteByte(Executable|0x2C2380|0x40)
+WriteByte(Executable|0xFB47C|0x40)
+EncryptExecutable()

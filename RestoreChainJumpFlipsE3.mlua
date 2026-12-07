@@ -1,12 +1,23 @@
 --[Patch]--
 Title("Restore Chain Jump Flips (E3-faithful)")
-Author("Desko & Chara")
-Platform("Xbox 360")
+Author("Desko, Chara & Lucina")
+Platform("All Systems")
 Blurb("Restores the flipping animations between chain jumps to be more like E3 2006.")
 
 --[Functions]--
+All Systems:
 DecryptExecutable()
+
+Xbox 360:
 WriteBytes(Executable|0x19C650|"C0 61 00 7C")
 WriteBytes(Executable|0x20CB74|"91 6A 00 44")
 WriteBytes(Executable|0x20F0BC|"D3 EB 00 44")
 WriteBytes(Executable|0x2136BC|"D0 0B 00 44")
+
+PlayStation 3:
+WriteBytes(Executable|0xCE4C0|"C0 61 00 AC")
+WriteBytes(Executable|0x29EAA0|"B0 09 00 ED")
+WriteBytes(Executable|0x29EAA4|"90 09 00 44")
+WriteBytes(Executable|0x2A75D8|"D0 0B 00 14")
+WriteBytes(Executable|0x2AD2EC|"D0 09 00 14")
+EncryptExecutable()

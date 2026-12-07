@@ -1,10 +1,18 @@
 --[Patch]--
 Title("Restore Ring Explosion Physics")
-Author("Nonami")
-Platform("Xbox 360")
+Author("Nonami & Lucina")
+Platform("All Systems")
 Blurb("Restores the Ring explosion effect after taking damage from eariler builds of the game.")
 
 --[Functions]--
+All Systems:
 DecryptExecutable()
+
+Xbox 360:
 WriteBytes(Executable|0xB33A55|"4248")
 WriteBytes(Executable|0xB33A58|"42C8")
+
+PlayStation 3:
+WriteBytes(Executable|0x17EA58|"D1 0A 00 04")
+WriteBytes(Executable|0x17EA6C|"D0 EA 00 08")
+EncryptExecutable()

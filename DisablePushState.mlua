@@ -1,11 +1,18 @@
 --[Patch]--
 Title("Disable Push State")
-Author("Hyper")
-Platform("Xbox 360")
+Author("Hyper & Lucina")
+Platform("All Systems")
 Blurb("Disables the broken push state that causes characters to get stuck sliding.")
 
 --[Functions]--
+All Systems:
 DecryptExecutable()
+
+Xbox 360:
 WriteNopPPC(Executable|0x1A33F0)
 WriteNopPPC(Executable|0x1A33F4)
 WriteNopPPC(Executable|0x1A33F8)
+
+PlayStation 3:
+WriteBytes(Executable|0x124410|"90 1E 00 00")
+EncryptExecutable()

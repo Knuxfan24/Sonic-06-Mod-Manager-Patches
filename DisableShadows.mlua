@@ -1,10 +1,17 @@
 --[Patch]--
 Title("Disable Shadows")
-Author("Hyper")
-Platform("Xbox 360")
+Author("Hyper & Lucina")
+Platform("All Systems")
 Blurb("Disables real-time shadows and shadow maps.")
 Description("This patch will disable real-time shadow rendering and baked shadows. This may provide a significant performance boost, but looks pretty ugly.")
 
 --[Functions]--
+All Systems:
 DecryptExecutable()
+
+Xbox 360:
 WriteVirtualBytes(0x8260CE40|"48000204")
+
+PlayStation 3:
+WriteVirtualBytes(0xA0E3D0|"38 60 00 00 4E 80 00 20")
+EncryptExecutable()

@@ -1,12 +1,21 @@
 --[Patch]--
 Title("Controllable Bound Attack")
-Author("Desko")
-Platform("Xbox 360")
+Author("Desko & Lucina")
+Platform("All Systems")
 Blurb("Allows Sonic to move whilst performing the Bound Attack.")
 Description("This patch will allow Sonic to move whilst performing the Bound Attack.\n\nUnlock Mid-air Momentum patch would be recommended to use alongside this.")
 
 --[Functions]--
+All Systems:
 DecryptExecutable()
+
+Xbox 360:
 WriteNopPPC(Executable|0x21AEE0)
 WriteNopPPC(Executable|0x21AF1C)
 WriteByte(Executable|0x21ADC8|0x40)
+
+PlayStation 3:
+WriteNopPPC(Executable|0x2C2544)
+WriteNopPPC(Executable|0x2C26F4)
+WriteByte(Executable|0x2C2674|0x40)
+EncryptExecutable()

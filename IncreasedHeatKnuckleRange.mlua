@@ -1,10 +1,17 @@
 --[Patch]--
 Title("Increased Heat Knuckle Range")
-Author("Chara")
-Platform("Xbox 360")
+Author("Chara & Lucina")
+Platform("All Systems")
 Blurb("Increases the range of Knuckles' third attack combo.")
 
 --[Functions]--
+All Systems:
 DecryptExecutable()
+
+Xbox 360:
 WriteVirtualBytes(0x822460E6|"82 01")
 WriteVirtualBytes(0x822460EE|"D9 D0")
+
+PlayStation 3:
+WriteBytes(Executable|0x2E9C56|"D6 40")
+EncryptExecutable()

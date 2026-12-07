@@ -1,13 +1,15 @@
 --[Patch]--
 Title("All Characters Selectable in Multiplayer")
-Author("Dunker & Reimous")
-Platform("Xbox 360")
+Author("Dunker, Reimous & Lucina")
+Platform("All Systems")
 Blurb("Allows you to select all possible characters in multiplayer.")
 Description("Allows you to select all possible characters in multiplayer, rather than being limited to the three main hedgehogs.")
 
 --[Functions]--
+All Systems:
 DecryptExecutable()
 
+Xbox 360:
 --Call characters scripts
 WriteVirtualBytes(0x82504CC0|"4B C5 D5 D9")
 
@@ -22,3 +24,21 @@ WriteVirtualBytes(0x824FF1B8|"38 A0 00 09")
 
 --Disable name display
 WriteVirtualBytes(0x824EAED8|"4E 80 00 20")
+
+PlayStation 3:
+WriteVirtualBytes(0x1341000|"10 07 36 60 10 07 36 70 10 00 28 B0 10 00 28 F0 10 00 28 C8 10 00 28 E8 10 00 28 D8 10 00 28 C0 10 00 28 D0")
+
+WriteVirtualBytes(0xCAD5B8|"3F 40 01 34 63 5A 10 00 7F 5A 48 2E")
+
+WriteVirtualBytes(0xCAD72C|"3F 40 01 34 63 5A 10 00 7F 5A 48 2E")
+
+WriteVirtualBytes(0xCAC414|"2F 8B 00 08")
+WriteVirtualBytes(0xCAC41C|"39 2B FF F7")
+WriteVirtualBytes(0xCB1084|"39 2B 00 09")
+
+WriteVirtualBytes(0xCA8764|"2F 8B 00 08")
+WriteVirtualBytes(0xCA876C|"39 2B FF F7")
+WriteVirtualBytes(0xCA9418|"39 2B 00 09")
+
+WriteVirtualBytes(0xC3C6A4|"38 60 00 01 4E 80 00 20")
+EncryptExecutable()

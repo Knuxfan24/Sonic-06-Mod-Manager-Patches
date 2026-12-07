@@ -1,0 +1,8 @@
+--[Patch]--
+Title("Alternative Shadow Homing Attack")
+Author("Lucina")
+Platform("All Systems")
+Blurb("Changes Shadow's Homing Attack logic to behave like Sonic's.")
+
+--[Functions]--
+All Systems:

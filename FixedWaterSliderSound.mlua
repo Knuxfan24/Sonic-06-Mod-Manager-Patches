@@ -1,0 +1,16 @@
+--[Patch]--
+Title("Fixed Water Slider Sound")
+Author("Hyper & Lucina")
+Platform("All Systems")
+Blurb("Fixes the water slider state not playing any sound.")
+
+--[Functions]--
+All Systems:
+DecryptExecutable()
+
+Xbox 360:
+WriteVirtualBytes(0x8200EF40|"00")
+
+PlayStation 3:
+WriteVirtualBytes(0x100197E0|"00")
+EncryptExecutable()

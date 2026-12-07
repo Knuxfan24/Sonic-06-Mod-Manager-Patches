@@ -1,14 +1,25 @@
 --[Patch]--
 Title("Disable Climb from Jump")
-Author("Nonami")
-Platform("Xbox 360")
+Author("Nonami & Lucina")
+Platform("All Systems")
 Blurb("Prevents characters like Knuckles and Rouge sticking to walls while climbing.")
 
 --[Functions]--
+All Systems:
 DecryptExecutable()
 
+Xbox 360:
 --Knuckles the Echidna
 WriteBytes(Executable|0x7DE1|"1A5F30")
 
 --Rouge the Bat
 WriteBytes(Executable|0x8099|"1A5F30")
+
+PlayStation 3:
+--Knuckles the Echidna
+WriteNopPPC(Executable|0xE2F34)
+
+--Rouge the Bat
+WriteNopPPC(Executable|0xE3630)
+
+EncryptExecutable()
