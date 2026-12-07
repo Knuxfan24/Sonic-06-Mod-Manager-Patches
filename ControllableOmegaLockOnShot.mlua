@@ -13,6 +13,6 @@ WriteVirtualNop(0x821AA908)
 WriteVirtualNop(0x821AA910)
 
 PlayStation 3:
-WriteBytes(Executable|0xE7860|"60 00 00 00")
-WriteBytes(Executable|0xE7870|"60 00 00 00")
+WriteNopPPC(Executable|0xE7860)
+WriteNopPPC(Executable|0xE7870)
 EncryptExecutable()
