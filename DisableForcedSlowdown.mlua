@@ -12,5 +12,5 @@ Xbox 360:
 WriteVirtualBytes(0x825EA644|"60 00 00 00")
 
 PlayStation 3:
-WriteVirtualBytes(0x23020|"60 00 00 00")
+WriteVirtualNop(0x23020)
 EncryptExecutable()
