@@ -1,12 +1,21 @@
 --[Patch]--
 Title("Mid-air Control for Snowboards")
-Author("Desko")
-Platform("Xbox 360")
+Author("Desko & Lucina")
+Platform("All Systems")
 Blurb("Allows for free movement when jumping on the snowboard.")
 Description("This patch will provide more free control in the air when using the snowboards.")
 
 --[Functions]--
+All Systems:
 DecryptExecutable()
+
+Xbox 360:
 WriteNopPPC(Executable|0x217710)
 WriteNopPPC(Executable|0x217878)
 WriteNopPPC(Executable|0x2175B8)
+
+PlayStation 3:
+WriteNopPPC(Executable|0x2BB1C4)
+WriteNopPPC(Executable|0x2BC65C)
+WriteNopPPC(Executable|0x2BC6F0)
+EncryptExecutable()

@@ -1,13 +1,15 @@
 --[Patch]--
 Title("Controllable Tornado Attack")
-Author("Hyper")
-Platform("Xbox 360")
+Author("Hyper & Lucina")
+Platform("All Systems")
 Blurb("Allows Sonic to move whilst performing the Tornado attack.")
 Description("This patch will allow Sonic to move whilst performing the Tornado attack with the Green Gem.")
 
 --[Functions]--
+All Systems:
 DecryptExecutable()
 
+Xbox 360:
 --Redirect ground state to air state.
 WriteBytes(Executable|0x1A5FD2|"3B 14")
 
@@ -23,3 +25,21 @@ WriteNopPPC(Executable|0x1A61C4)
 
 --Redirect ground animation to air animation.
 WriteByte(Executable|0xB173B3|0x24)
+
+PlayStation 3:
+--Redirect ground state to air state.
+WriteBytes(Executable|0x134D9A|"A6 B4")
+
+--Redirect animation cue to restore sound.
+WriteByte(Executable|0xE344F|0xCC)
+
+--Remove height limiter.
+WriteNopPPC(Executable|0xE3478)
+
+--Remove speed limiters.
+WriteNopPPC(Executable|0xE348C)
+WriteNopPPC(Executable|0xE3490)
+
+--Redirect ground animation to air animation.
+WriteBytes(Executable|0x175DD74|"10 00 5F C0")
+EncryptExecutable()

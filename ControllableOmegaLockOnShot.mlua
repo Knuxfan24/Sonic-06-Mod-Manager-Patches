@@ -1,10 +1,18 @@
 --[Patch]--
 Title("Controllable Omega Lock-On Shot")
-Author("Hyper")
-Platform("Xbox 360")
+Author("Hyper & Lucina")
+Platform("All Systems")
 Blurb("Allows Omega to move whilst shooting homing lasers.")
 
 --[Functions]--
+All Systems:
 DecryptExecutable()
+
+Xbox 360:
 WriteVirtualNop(0x821AA908)
 WriteVirtualNop(0x821AA910)
+
+PlayStation 3:
+WriteNopPPC(Executable|0xE7860)
+WriteNopPPC(Executable|0xE7870)
+EncryptExecutable()

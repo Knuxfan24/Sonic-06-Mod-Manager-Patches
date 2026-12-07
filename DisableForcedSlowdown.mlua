@@ -1,0 +1,16 @@
+--[Patch]--
+Title("Disable Forced Slowdown")
+Author("Lucina")
+Platform("All Systems")
+Blurb("Disables the forced slowdown when framerate drops.")
+
+--[Functions]--
+All Systems:
+DecryptExecutable()
+
+Xbox 360:
+WriteVirtualNop(0x825EA644)
+
+PlayStation 3:
+WriteVirtualNop(0x23020)
+EncryptExecutable()

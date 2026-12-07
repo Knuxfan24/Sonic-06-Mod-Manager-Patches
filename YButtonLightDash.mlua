@@ -1,13 +1,15 @@
 --[Patch]--
 Title("Y Button Light Dash")
-Author("Desko")
-Platform("Xbox 360")
+Author("Desko & Lucina")
+Platform("All Systems")
 Blurb("Remaps the Light Dash to the Y button.")
 Description("Remaps the Light Dash to the Y button like in Unleashed onwards.")
 
 --[Functions]--
+All Systems:
 DecryptExecutable()
 
+Xbox 360:
 --Sonic fall state
 WriteByte(Executable|0x219B4A|0x8F)
 --Sonic jump state
@@ -42,3 +44,38 @@ WriteByte(Executable|0x1A8F5E|0x8F)
 WriteByte(Executable|0x1A926E|0x8F)
 --Shadow homing after state
 WriteByte(Executable|0x1A9792|0x8F)
+
+PlayStation 3:
+--Sonic fall state
+WriteVirtualBytes(0x2D142E|"0420")
+--Sonic jump state
+WriteVirtualBytes(0x2D166A|"0420")
+--Sonic widespring state
+WriteVirtualBytes(0x2D1A22|"0420")
+--Sonic/Princess homing after state
+WriteVirtualBytes(0x2D220A|"0420")
+--Sonic bound state
+WriteVirtualBytes(0x2D24EE|"0420")
+--Sonic wait state
+WriteVirtualBytes(0x2D3932|"0420")
+--Sonic walk state
+WriteVirtualBytes(0x2D3DBE|"0420")
+--Sonic run state
+WriteVirtualBytes(0x2D426E|"0420")
+--Fast Sonic run state
+WriteVirtualBytes(0x2BEF4E|"0420")
+--Shadow wait state
+WriteVirtualBytes(0x10A1EE|"0420")
+--Shadow walk state
+WriteVirtualBytes(0x10A406|"0420")
+--Shadow run state
+WriteVirtualBytes(0x10A636|"0420")
+--Shadow fall state
+WriteVirtualBytes(0x10A866|"0420")
+--Shadow jump state
+WriteVirtualBytes(0x10A9A6|"0420")
+--Shadow widespring state
+WriteVirtualBytes(0x10AC62|"0420")
+--Shadow homing after state
+WriteVirtualBytes(0x10B3AA|"0420")
+EncryptExecutable()

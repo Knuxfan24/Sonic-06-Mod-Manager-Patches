@@ -1,13 +1,19 @@
 --[Patch]--
 Title("Correct Omega's Hover Animation")
 Author("Chara")
-Platform("Xbox 360")
+Platform("All Systems")
 Blurb("Uses the correct hover animation, rather than the fall animation.")
 
 --[Functions]--
-DecryptExecutable()
-WriteVirtualBytes(0x82B159BA|"00 25")
-
+All Systems:
 BeginBlock("core\archives\player.arc")
 PackageEdit("core\player\omega.pkg"|"motion"|"attack"|"player/omega/om_hover_l_Root.xnm")
 EndBlock("core\archives\player.arc")
+DecryptExecutable()
+
+Xbox 360:
+WriteVirtualBytes(0x82B159BA|"00 25")
+
+PlayStation 3:
+WriteBytes(Executable|0x1753E42|"00 25")
+EncryptExecutable()

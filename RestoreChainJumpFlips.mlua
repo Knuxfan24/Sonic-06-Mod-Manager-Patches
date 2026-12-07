@@ -1,12 +1,14 @@
 --[Patch]--
 Title("Restore Chain Jump Flips")
-Author("Desko & Chara")
-Platform("Xbox 360")
+Author("Desko, Chara & Lucina")
+Platform("All Systems")
 Blurb("Restores the flipping animations between chain jumps.")
 
 --[Functions]--
+All Systems:
 DecryptExecutable()
 
+Xbox 360:
 --Restore chain jump instructions.
 WriteBytes(Executable|0x19C650|"C0 61 00 7C")
 WriteBytes(Executable|0x20CB74|"91 6A 00 44")
@@ -18,6 +20,21 @@ WriteByte(Executable|0x20F117|0x65)
 WriteByte(Executable|0x214F07|0x00)
 WriteByte(Executable|0x2151A7|0x0E)
 
+PlayStation 3:
+--Restore chain jump instructions.
+WriteBytes(Executable|0xCE4C0|"C0 61 00 AC")
+WriteBytes(Executable|0x29EAA0|"B0 09 00 ED")
+WriteBytes(Executable|0x29EAA4|"90 09 00 44")
+WriteBytes(Executable|0x2A75D8|"D0 0B 00 14")
+WriteBytes(Executable|0x2AD2EC|"D0 09 00 14")
+
+--Correct chain jump animation slots.
+WriteByte(Executable|0x2A7707|0x65)
+WriteByte(Executable|0x2AFF57|0x00)
+WriteByte(Executable|0x2AD2AB|0x0E)
+EncryptExecutable()
+
+All Systems:
 --Add or replace animations to correct the changes.
 BeginBlock("core\archives\player.arc")
 PackageEdit("core\player\amy.pkg"|"motion"|"chainjump_s"|"player/amy/am_jump_l_Root.xnm")

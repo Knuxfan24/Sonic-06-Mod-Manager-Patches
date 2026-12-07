@@ -1,9 +1,16 @@
 --[Patch]--
 Title("Disable Sand Jump")
-Author("Hyper")
-Platform("Xbox 360")
+Author("Hyper & Lucina")
+Platform("All Systems")
 Blurb("Disables the shorter jump used when colliding with sand or water.")
 
 --[Functions]--
+All Systems:
 DecryptExecutable()
+
+Xbox 360:
 WriteVirtualBytes(0x8220924C|"48 00")
+
+PlayStation 3:
+WriteBytes(Executable|0x29F3BC|"48 00")
+EncryptExecutable()
