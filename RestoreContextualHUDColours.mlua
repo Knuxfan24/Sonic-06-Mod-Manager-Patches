@@ -21,22 +21,50 @@ WriteVirtualBytes(0x824DEB34|"80BF0078")
 WriteVirtualBytes(0x821A8540|"3D 60 82 03 80 DF 00 78 3D 80 82 1B 39 8C 85 8C 2B 06 00 04 41 98 00 18 2B 06 00 07 41 99 00 10 28 00 00 01 41 9A 00 08 38 C6 00 01 48 00 00 08 38 C6 FF FD 2B 06 00 02 41 99 FF F8 54 C0 10 3A 7C 0C 00 2E 7C 09 03 A6 4E 80 04 20 82 1A 85 98 82 1A 85 A0 82 1A 85 A8 38 AB 67 78 4E 80 00 20 38 AB 67 6C 4E 80 00 20 38 AB 67 60 4E 80 00 20 38 AB 67 6C 4E 80 00 20")
 
 --Shadow the Hedgehog
-WriteBytes(Executable|0x39BE8|"3F 80 00 00")
+WriteVirtualBytes(0x82036BE8|"3F 80 00 00")
 
 --E-123 Omega
-WriteBytes(Executable|0x39BFC|"3F 80 00 00")
+WriteVirtualBytes(0x82036BFC|"3F 80 00 00")
 
 --Rouge the Bat
-WriteBytes(Executable|0x39C00|"3F 80 00 00")
+WriteVirtualBytes(0x82036C00|"3F 80 00 00")
 
 --Silver the Hedgehog
-WriteBytes(Executable|0x39BEC|"40 00 00 00")
+WriteVirtualBytes(0x82036BEC|"40 00 00 00")
 
 --Amy Rose
-WriteBytes(Executable|0x39BF4|"40 00 00 00")
+WriteVirtualBytes(0x82036BF4|"40 00 00 00")
 
 --Blaze the Cat
-WriteBytes(Executable|0x39C04|"40 00 00 00")
+WriteVirtualBytes(0x82036C04|"40 00 00 00")
 
 PlayStation 3:
+--Jump from life bar initialiser to custom function
+WriteVirtualBytes(0xBE0F38|"4B 5A E9 7D")
+WriteVirtualBytes(0xBE1018|"4B 5A E8 9D")
+WriteVirtualBytes(0xBE1188|"4B 5A E7 35")
+ 
+--Fix ring balance in HUB not being updated
+WriteVirtualBytes(0xBEB4F0|"80 BF 00 78")
+ 
+--Custom function that determines which animation to play for the life bar
+WriteVirtualBytes(0x18F8B4|"80 DD 00 78 48 00 00 08 80 DE 00 78 2B 86 00 04 41 9C 00 10 2B 86 00 07 40 9C 00 08 38 C6 00 01 2B 86 00 02 40 9D 00 0C 38 C6 FF FD 4B FF FF F4 2B 86 00 01 41 9E 00 10 41 9D 00 18 80 A2 3C 90 4E 80 00 20 3C A0 10 07 38 A5 29 38 4E 80 00 20 3C A0 10 07 38 A5 29 48 4E 80 00 20")
+ 
+--Shadow the Hedgehog
+WriteVirtualBytes(0x1006F984|"3F 80 00 00")
+ 
+--E-123 Omega
+WriteVirtualBytes(0x1006F998|"3F 80 00 00")
+ 
+--Rouge the Bat
+WriteVirtualBytes(0x1006F99C|"3F 80 00 00")
+ 
+--Silver the Hedgehog
+WriteVirtualBytes(0x1006F988|"40 00 00 00")
+ 
+--Amy Rose
+WriteVirtualBytes(0x1006F990|"40 00 00 00")
+ 
+--Blaze the Cat
+WriteVirtualBytes(0x1006F9A0|"40 00 00 00")
 EncryptExecutable()
