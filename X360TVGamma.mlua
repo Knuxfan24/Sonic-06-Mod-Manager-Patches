@@ -1,0 +1,83 @@
+--[Patch]--
+Title("Xbox 360 TV Gamma")
+Author("ivaschia")
+Platform("PlayStation 3")
+Blurb("Replicates the Xbox 360's Rec.709 display gamma LUT.")
+
+--[Functions]--
+BeginBlock("ps3\archives\shader.arc")
+
+-- (360) sub_8254CF98 sub_8254CE38 sub_8254CEE8 bruh I wish they'd done the same on PS3 T_T
+
+-- Basically, this at the end of each edited shader:
+--   MOV_SAT h0.xyz, h0.xyzw                     -- x = sat(rgb)
+--   MAD     h1.xyz, h0.xyzw, 0.068796, 0.995583
+--   MAD     h1.xyz, h1.xyzw, h0.xyzw, -0.064379 -- H(x) = 0.068796*x^2 + 0.995583*x - 0.064379
+--   MUL     h0.xyz, h0.xyzw, 0.450200           -- L(x) = 0.450200*x
+--   MAX     h0.xyz, h0.xyzw, h1.xyzw            -- out  = max(L(x), H(x))
+
+WriteBytes("ps3\shader\std_fpo\BurnoutBlurFilter.BurnoutBlurFilter.fpo"|"B"|"B0")
+WriteBytes("ps3\shader\std_fpo\BurnoutBlurFilter.BurnoutBlurFilter.fpo"|"1A"|"03 20")
+WriteBytes("ps3\shader\std_fpo\BurnoutBlurFilter.BurnoutBlurFilter.fpo"|"3B73"|"32")
+WriteBytes("ps3\shader\std_fpo\BurnoutBlurFilter.BurnoutBlurFilter.fpo"|"3E21"|"80")
+WriteBytes("ps3\shader\std_fpo\BurnoutBlurFilter.BurnoutBlurFilter.fpo"|"3E30"|"0E 80 81 40 C9 00 1C 9D C8 00 00 01 C8 00 00 01 0E 82 04 40 C9 00 1C 9D 00 02 00 00 AA 02 00 00 E4 EB 3D 8C DE 87 3F 7E 00 00 00 00 00 00 00 00 0E 82 04 40 C9 04 1C 9D C9 00 00 01 C8 02 00 01 D9 23 BD 83 D9 23 BD 83 D9 23 BD 83 00 00 00 00 0E 80 02 40 C9 00 1C 9D C8 02 00 01 C8 00 00 01 80 9D 3E E6 80 9D 3E E6 80 9D 3E E6 00 00 00 00 0E 81 09 00 C9 00 1C 9D C9 04 00 01 C8 00 00 01")
+
+WriteBytes("ps3\shader\std_fpo\BurnoutBlurFilter.BurnoutBlurFilterx1.fpo"|"B"|"A0")
+WriteBytes("ps3\shader\std_fpo\BurnoutBlurFilter.BurnoutBlurFilterx1.fpo"|"1B"|"A0")
+WriteBytes("ps3\shader\std_fpo\BurnoutBlurFilter.BurnoutBlurFilterx1.fpo"|"3AE3"|"0A")
+WriteBytes("ps3\shader\std_fpo\BurnoutBlurFilter.BurnoutBlurFilterx1.fpo"|"3B11"|"80")
+WriteBytes("ps3\shader\std_fpo\BurnoutBlurFilter.BurnoutBlurFilterx1.fpo"|"3B20"|"0E 80 81 40 C9 00 1C 9D C8 00 00 01 C8 00 00 01 0E 82 04 40 C9 00 1C 9D 00 02 00 00 AA 02 00 00 E4 EB 3D 8C DE 87 3F 7E 00 00 00 00 00 00 00 00 0E 82 04 40 C9 04 1C 9D C9 00 00 01 C8 02 00 01 D9 23 BD 83 D9 23 BD 83 D9 23 BD 83 00 00 00 00 0E 80 02 40 C9 00 1C 9D C8 02 00 01 C8 00 00 01 80 9D 3E E6 80 9D 3E E6 80 9D 3E E6 00 00 00 00 0E 81 09 00 C9 00 1C 9D C9 04 00 01 C8 00 00 01")
+
+WriteBytes("ps3\shader\std_fpo\BurnoutBlurFilter.BurnoutBlurFilterx4.fpo"|"B"|"B0")
+WriteBytes("ps3\shader\std_fpo\BurnoutBlurFilter.BurnoutBlurFilterx4.fpo"|"1A"|"02 20")
+WriteBytes("ps3\shader\std_fpo\BurnoutBlurFilter.BurnoutBlurFilterx4.fpo"|"3B73"|"22")
+WriteBytes("ps3\shader\std_fpo\BurnoutBlurFilter.BurnoutBlurFilterx4.fpo"|"3D21"|"80")
+WriteBytes("ps3\shader\std_fpo\BurnoutBlurFilter.BurnoutBlurFilterx4.fpo"|"3D30"|"0E 80 81 40 C9 00 1C 9D C8 00 00 01 C8 00 00 01 0E 82 04 40 C9 00 1C 9D 00 02 00 00 AA 02 00 00 E4 EB 3D 8C DE 87 3F 7E 00 00 00 00 00 00 00 00 0E 82 04 40 C9 04 1C 9D C9 00 00 01 C8 02 00 01 D9 23 BD 83 D9 23 BD 83 D9 23 BD 83 00 00 00 00 0E 80 02 40 C9 00 1C 9D C8 02 00 01 C8 00 00 01 80 9D 3E E6 80 9D 3E E6 80 9D 3E E6 00 00 00 00 0E 81 09 00 C9 00 1C 9D C9 04 00 01 C8 00 00 01")
+
+WriteBytes("ps3\shader\std_fpo\BurnoutBlurFilter.BurnoutBlurFilterx8.fpo"|"B"|"B0")
+WriteBytes("ps3\shader\std_fpo\BurnoutBlurFilter.BurnoutBlurFilterx8.fpo"|"1A"|"03 20")
+WriteBytes("ps3\shader\std_fpo\BurnoutBlurFilter.BurnoutBlurFilterx8.fpo"|"3B73"|"32")
+WriteBytes("ps3\shader\std_fpo\BurnoutBlurFilter.BurnoutBlurFilterx8.fpo"|"3E21"|"80")
+WriteBytes("ps3\shader\std_fpo\BurnoutBlurFilter.BurnoutBlurFilterx8.fpo"|"3E30"|"0E 80 81 40 C9 00 1C 9D C8 00 00 01 C8 00 00 01 0E 82 04 40 C9 00 1C 9D 00 02 00 00 AA 02 00 00 E4 EB 3D 8C DE 87 3F 7E 00 00 00 00 00 00 00 00 0E 82 04 40 C9 04 1C 9D C9 00 00 01 C8 02 00 01 D9 23 BD 83 D9 23 BD 83 D9 23 BD 83 00 00 00 00 0E 80 02 40 C9 00 1C 9D C8 02 00 01 C8 00 00 01 80 9D 3E E6 80 9D 3E E6 80 9D 3E E6 00 00 00 00 0E 81 09 00 C9 00 1C 9D C9 04 00 01 C8 00 00 01")
+
+WriteBytes("ps3\shader\std_fpo\CopyFilter.CopyFilter.fpo"|"A"|"3B 60")
+WriteBytes("ps3\shader\std_fpo\CopyFilter.CopyFilter.fpo"|"1B"|"A0")
+WriteBytes("ps3\shader\std_fpo\CopyFilter.CopyFilter.fpo"|"3AA3"|"0A")
+WriteBytes("ps3\shader\std_fpo\CopyFilter.CopyFilter.fpo"|"3AD1"|"80")
+WriteBytes("ps3\shader\std_fpo\CopyFilter.CopyFilter.fpo"|"3AE0"|"0E 80 81 40 C9 00 1C 9D C8 00 00 01 C8 00 00 01 0E 82 04 40 C9 00 1C 9D 00 02 00 00 AA 02 00 00 E4 EB 3D 8C DE 87 3F 7E 00 00 00 00 00 00 00 00 0E 82 04 40 C9 04 1C 9D C9 00 00 01 C8 02 00 01 D9 23 BD 83 D9 23 BD 83 D9 23 BD 83 00 00 00 00 0E 80 02 40 C9 00 1C 9D C8 02 00 01 C8 00 00 01 80 9D 3E E6 80 9D 3E E6 80 9D 3E E6 00 00 00 00 0E 81 09 00 C9 00 1C 9D C9 04 00 01 C8 00 00 01")
+
+EndBlock("ps3\archives\shader.arc")
+
+BeginBlock("ps3\archives\shader_lt.arc")
+
+WriteBytes("ps3\shader_lt\std_fpo\BurnoutBlurFilter.BurnoutBlurFilter.fpo"|"B"|"B0")
+WriteBytes("ps3\shader_lt\std_fpo\BurnoutBlurFilter.BurnoutBlurFilter.fpo"|"1A"|"03 20")
+WriteBytes("ps3\shader_lt\std_fpo\BurnoutBlurFilter.BurnoutBlurFilter.fpo"|"3B73"|"32")
+WriteBytes("ps3\shader_lt\std_fpo\BurnoutBlurFilter.BurnoutBlurFilter.fpo"|"3E21"|"80")
+WriteBytes("ps3\shader_lt\std_fpo\BurnoutBlurFilter.BurnoutBlurFilter.fpo"|"3E30"|"0E 80 81 40 C9 00 1C 9D C8 00 00 01 C8 00 00 01 0E 82 04 40 C9 00 1C 9D 00 02 00 00 AA 02 00 00 E4 EB 3D 8C DE 87 3F 7E 00 00 00 00 00 00 00 00 0E 82 04 40 C9 04 1C 9D C9 00 00 01 C8 02 00 01 D9 23 BD 83 D9 23 BD 83 D9 23 BD 83 00 00 00 00 0E 80 02 40 C9 00 1C 9D C8 02 00 01 C8 00 00 01 80 9D 3E E6 80 9D 3E E6 80 9D 3E E6 00 00 00 00 0E 81 09 00 C9 00 1C 9D C9 04 00 01 C8 00 00 01")
+
+WriteBytes("ps3\shader_lt\std_fpo\BurnoutBlurFilter.BurnoutBlurFilterx1.fpo"|"B"|"A0")
+WriteBytes("ps3\shader_lt\std_fpo\BurnoutBlurFilter.BurnoutBlurFilterx1.fpo"|"1B"|"A0")
+WriteBytes("ps3\shader_lt\std_fpo\BurnoutBlurFilter.BurnoutBlurFilterx1.fpo"|"3AE3"|"0A")
+WriteBytes("ps3\shader_lt\std_fpo\BurnoutBlurFilter.BurnoutBlurFilterx1.fpo"|"3B11"|"80")
+WriteBytes("ps3\shader_lt\std_fpo\BurnoutBlurFilter.BurnoutBlurFilterx1.fpo"|"3B20"|"0E 80 81 40 C9 00 1C 9D C8 00 00 01 C8 00 00 01 0E 82 04 40 C9 00 1C 9D 00 02 00 00 AA 02 00 00 E4 EB 3D 8C DE 87 3F 7E 00 00 00 00 00 00 00 00 0E 82 04 40 C9 04 1C 9D C9 00 00 01 C8 02 00 01 D9 23 BD 83 D9 23 BD 83 D9 23 BD 83 00 00 00 00 0E 80 02 40 C9 00 1C 9D C8 02 00 01 C8 00 00 01 80 9D 3E E6 80 9D 3E E6 80 9D 3E E6 00 00 00 00 0E 81 09 00 C9 00 1C 9D C9 04 00 01 C8 00 00 01")
+
+WriteBytes("ps3\shader_lt\std_fpo\BurnoutBlurFilter.BurnoutBlurFilterx4.fpo"|"B"|"B0")
+WriteBytes("ps3\shader_lt\std_fpo\BurnoutBlurFilter.BurnoutBlurFilterx4.fpo"|"1A"|"02 20")
+WriteBytes("ps3\shader_lt\std_fpo\BurnoutBlurFilter.BurnoutBlurFilterx4.fpo"|"3B73"|"22")
+WriteBytes("ps3\shader_lt\std_fpo\BurnoutBlurFilter.BurnoutBlurFilterx4.fpo"|"3D21"|"80")
+WriteBytes("ps3\shader_lt\std_fpo\BurnoutBlurFilter.BurnoutBlurFilterx4.fpo"|"3D30"|"0E 80 81 40 C9 00 1C 9D C8 00 00 01 C8 00 00 01 0E 82 04 40 C9 00 1C 9D 00 02 00 00 AA 02 00 00 E4 EB 3D 8C DE 87 3F 7E 00 00 00 00 00 00 00 00 0E 82 04 40 C9 04 1C 9D C9 00 00 01 C8 02 00 01 D9 23 BD 83 D9 23 BD 83 D9 23 BD 83 00 00 00 00 0E 80 02 40 C9 00 1C 9D C8 02 00 01 C8 00 00 01 80 9D 3E E6 80 9D 3E E6 80 9D 3E E6 00 00 00 00 0E 81 09 00 C9 00 1C 9D C9 04 00 01 C8 00 00 01")
+
+WriteBytes("ps3\shader_lt\std_fpo\BurnoutBlurFilter.BurnoutBlurFilterx8.fpo"|"B"|"B0")
+WriteBytes("ps3\shader_lt\std_fpo\BurnoutBlurFilter.BurnoutBlurFilterx8.fpo"|"1A"|"03 20")
+WriteBytes("ps3\shader_lt\std_fpo\BurnoutBlurFilter.BurnoutBlurFilterx8.fpo"|"3B73"|"32")
+WriteBytes("ps3\shader_lt\std_fpo\BurnoutBlurFilter.BurnoutBlurFilterx8.fpo"|"3E21"|"80")
+WriteBytes("ps3\shader_lt\std_fpo\BurnoutBlurFilter.BurnoutBlurFilterx8.fpo"|"3E30"|"0E 80 81 40 C9 00 1C 9D C8 00 00 01 C8 00 00 01 0E 82 04 40 C9 00 1C 9D 00 02 00 00 AA 02 00 00 E4 EB 3D 8C DE 87 3F 7E 00 00 00 00 00 00 00 00 0E 82 04 40 C9 04 1C 9D C9 00 00 01 C8 02 00 01 D9 23 BD 83 D9 23 BD 83 D9 23 BD 83 00 00 00 00 0E 80 02 40 C9 00 1C 9D C8 02 00 01 C8 00 00 01 80 9D 3E E6 80 9D 3E E6 80 9D 3E E6 00 00 00 00 0E 81 09 00 C9 00 1C 9D C9 04 00 01 C8 00 00 01")
+
+WriteBytes("ps3\shader_lt\std_fpo\CopyFilter.CopyFilter.fpo"|"A"|"3B 60")
+WriteBytes("ps3\shader_lt\std_fpo\CopyFilter.CopyFilter.fpo"|"1B"|"A0")
+WriteBytes("ps3\shader_lt\std_fpo\CopyFilter.CopyFilter.fpo"|"3AA3"|"0A")
+WriteBytes("ps3\shader_lt\std_fpo\CopyFilter.CopyFilter.fpo"|"3AD1"|"80")
+WriteBytes("ps3\shader_lt\std_fpo\CopyFilter.CopyFilter.fpo"|"3AE0"|"0E 80 81 40 C9 00 1C 9D C8 00 00 01 C8 00 00 01 0E 82 04 40 C9 00 1C 9D 00 02 00 00 AA 02 00 00 E4 EB 3D 8C DE 87 3F 7E 00 00 00 00 00 00 00 00 0E 82 04 40 C9 04 1C 9D C9 00 00 01 C8 02 00 01 D9 23 BD 83 D9 23 BD 83 D9 23 BD 83 00 00 00 00 0E 80 02 40 C9 00 1C 9D C8 02 00 01 C8 00 00 01 80 9D 3E E6 80 9D 3E E6 80 9D 3E E6 00 00 00 00 0E 81 09 00 C9 00 1C 9D C9 04 00 01 C8 00 00 01")
+
+EndBlock("ps3\archives\shader_lt.arc")
