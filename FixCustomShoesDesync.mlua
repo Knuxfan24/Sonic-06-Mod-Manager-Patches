@@ -1,0 +1,102 @@
+--[Patch]--
+Title("Fixed Custom Shoes Animations & Particles")
+Author("ivaschia, Rei-san")
+Platform("Xbox 360")
+Blurb("Fixes animations restarting and particle positions desyncing when switching to Custom Shoes.")
+
+
+--[Functions]--
+Xbox 360:
+DecryptExecutable()
+
+-----ModelSonic
+-- IModelSetAnimationFrameTime
+WriteVirtualBytes(0x8200CFF8|"82AEAA80")
+-- ModelSonic Process (0x82237100)
+WriteVirtualBytes(0x8200CFFC|"82AEAB40")
+
+
+-- .long 0x8222DE50 # orig
+-- .long 0x82AEAA78
+-- li r3, 0
+-- blr
+WriteVirtualBytes(0x82AEAA70|"82 22 DE 50 82 AE AA 78 38 60 00 00 4E 80 00 20")
+
+
+--tweaked a bit what was missing from what Rei showed before
+
+-----Sync hidden
+-- .set start,0x82AEAA80
+-- mflr      r12
+-- stw       r12, -8(r1)
+-- std       r28, -0x28(r1)
+-- std       r29, -0x20(r1)
+-- std       r30, -0x18(r1)
+-- std       r31, -0x10(r1)
+-- stfd      f31, -0x30(r1)
+-- stwu      r1, -0x80(r1)
+-- mr        r31, r3
+-- fmr       f31, f1
+-- bl        0x822385E0 # orig IModelSetAnimationFrameTime
+-- lwz       r30, 0xD4(r31) # hidden PackageModel
+-- lwz       r31, 0x30(r31) # active PackageModel
+-- cmplwi    cr6, r30, 0
+-- beq       cr6, loc_end
+-- cmplwi    cr6, r31, 0
+-- beq       cr6, loc_end
+-- lwz       r29, 0xDC(r30) # listener
+-- cmplwi    cr6, r29, 0
+-- beq       cr6, loc_nomute
+-- lwz       r28, 0(r29) # save orig vtabl
+-- lis       r11, 0x82AEAA70@ha
+-- addi      r11, r11, 0x82AEAA70@l
+-- stw       r11, 0(r29) # swap vtbl
+-- loc_nomute:
+-- lwz       r4, 0xA0(r31)
+-- lwz       r11, 0xA0(r30)
+-- cmpw      cr6, r4, r11
+-- beq       cr6, loc_tick
+-- mr        r3, r30
+-- bl        0x8222F490 # PackageModelSetAnimation
+-- loc_tick:
+-- lbz       r4, 0xD8(r31) # damage blink flag
+-- mr        r3, r30
+-- bl        0x8222D910
+-- mr        r3, r30
+-- fmr       f1, f31
+-- bl        0x8222DEA0 # tick anim
+-- cmplwi    cr6, r29, 0
+-- beq       cr6, loc_end
+-- stw       r28, 0(r29) # restore
+-- loc_end:
+-- addi      r1, r1, 0x80
+-- lwz       r12, -8(r1)
+-- mtlr      r12
+-- lfd       f31, -0x30(r1)
+-- ld        r28, -0x28(r1)
+-- ld        r29, -0x20(r1)
+-- ld        r30, -0x18(r1)
+-- ld        r31, -0x10(r1)
+-- blr
+WriteVirtualBytes(0x82AEAA80|"7D 88 02 A6 91 81 FF F8 FB 81 FF D8 FB A1 FF E0 FB C1 FF E8 FB E1 FF F0 DB E1 FF D0 94 21 FF 80 7C 7F 1B 78 FF E0 08 90 4B 74 DB 39 83 DF 00 D4 83 FF 00 30 2B 1E 00 00 41 9A 00 64 2B 1F 00 00 41 9A 00 5C 83 BE 00 DC 2B 1D 00 00 41 9A 00 14 83 9D 00 00 3D 60 82 AF 39 6B AA 70 91 7D 00 00 80 9F 00 A0 81 7E 00 A0 7F 04 58 00 41 9A 00 0C 7F C3 F3 78 4B 74 49 9D 88 9F 00 D8 7F C3 F3 78 4B 74 2E 11 7F C3 F3 78 FC 20 F8 90 4B 74 33 95 2B 1D 00 00 41 9A 00 08 93 9D 00 00 38 21 00 80 81 81 FF F8 7D 88 03 A6 CB E1 FF D0 EB 81 FF D8 EB A1 FF E0 EB C1 FF E8 EB E1 FF F0 4E 80 00 20")
+
+
+-----Update bones
+-- .set start,0x82AEAB40
+-- mflr      r12
+-- stw       r12, -8(r1)
+-- std       r31, -0x10(r1)
+-- stwu      r1, -0x60(r1)
+-- mr        r31, r3
+-- bl        0x82237100 # orig Process (copies 0x90->0xCC + IModelProcess)
+-- lwz       r3, 0xD4(r31) # hidden PackageModel
+-- cmplwi    cr6, r3, 0
+-- beq       cr6, loc_done
+-- bl        0x8222D328 # apply anim pose
+-- loc_done:
+-- addi      r1, r1, 0x60
+-- lwz       r12, -8(r1)
+-- mtlr      r12
+-- ld        r31, -0x10(r1)
+-- blr
+WriteVirtualBytes(0x82AEAB40|"7D 88 02 A6 91 81 FF F8 FB E1 FF F0 94 21 FF A0 7C 7F 1B 78 4B 74 C5 AD 80 7F 00 D4 2B 03 00 00 41 9A 00 08 4B 74 27 C5 38 21 00 60 81 81 FF F8 7D 88 03 A6 EB E1 FF F0 4E 80 00 20")
